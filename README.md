@@ -8,10 +8,11 @@ The logo is the word **Zils** set in Grenze Gotisch Semibold. Always write it as
 
 | File | Use on |
 |---|---|
-| [`zils-wordmark-purple`](logo/zils-wordmark-purple.svg) ([PNG](logo/zils-wordmark-purple.png)) | light backgrounds (main logo) |
-| [`zils-wordmark-periwinkle`](logo/zils-wordmark-periwinkle.svg) ([PNG](logo/zils-wordmark-periwinkle.png)) | dark backgrounds |
-| [`zils-wordmark-white`](logo/zils-wordmark-white.svg) ([PNG](logo/zils-wordmark-white.png)) | photos and colored backgrounds |
-| [`zils-wordmark-black`](logo/zils-wordmark-black.svg) ([PNG](logo/zils-wordmark-black.png)) | one-color print |
+| [`zils-wordmark-cobalt`](logo/zils-wordmark-cobalt.svg) ([PNG](logo/zils-wordmark-cobalt.png)) | light backgrounds (primary logo, `#4338ca`) |
+| [`zils-wordmark-black`](logo/zils-wordmark-black.svg) ([PNG](logo/zils-wordmark-black.png)) | monochrome light backgrounds and print |
+| [`zils-wordmark-white`](logo/zils-wordmark-white.svg) ([PNG](logo/zils-wordmark-white.png)) | photos and dark backgrounds |
+| [`zils-wordmark-periwinkle`](logo/zils-wordmark-periwinkle.svg) ([PNG](logo/zils-wordmark-periwinkle.png)) | dark backgrounds (secondary tint) |
+| [`zils-wordmark-purple`](logo/zils-wordmark-purple.svg) ([PNG](logo/zils-wordmark-purple.png)) | legacy purple (`#4b44c8`), kept for compatibility |
 | [`zils-icon`](logo/zils-icon.svg) ([PNG](logo/zils-icon.png)) | avatars, favicons, app icons |
 
 Use the SVG files when you can. The PNGs are 2048 px wide (icon: 512 px) with transparent backgrounds.
@@ -20,40 +21,34 @@ Leave clear space around the logo at least the height of the "i" dot. Don't stre
 
 ## Colors
 
+Zils uses the **Calibration Ledger** palette: stark white paper, warm ledger grey, crisp black ink, and a single cobalt accent.
+
 | Name | Hex | Use |
 |---|---|---|
-| Zils purple | `#4b44c8` | logo on light |
-| Periwinkle | `#8f88ff` | logo on dark |
-| Orange | `#ff7a2f` | accents, primary buttons |
-| Ink | `#0f0f13` | dark background |
-| Panel | `#18191e` | dark surface |
-| Paper | `#faf9fc` | light background |
-| Text | `#1c1a26` | text on light |
-| Mist | `#e8e6ef` | text on dark |
-
-**Spectrum.** The brand gradient runs warm to cool:
-
-`#ef8d5a` → `#d9a08c` → `#cfa2e4` → `#c3b4f6` → `#a9b5f2` → `#8ea6ff`
-
-```css
-background: linear-gradient(90deg, #ef8d5a, #d9a08c, #cfa2e4, #c3b4f6, #a9b5f2, #8ea6ff);
-```
-
-Use it for blocks, bars and large numbers, not as a full background.
+| Paper | `#ffffff` | primary background, cards, table rows |
+| Ledger | `#f5f5f3` | secondary surface, table headers, callouts, footer |
+| Ink | `#0a0a0c` | headings, primary text, strong rules, primary buttons |
+| Slate | `#52525b` | body copy, secondary text, nav links |
+| Muted | `#71717a` | mono metadata and footnotes on white paper |
+| Rule | `#e4e4e7` | 1 px hairline dividers and table borders |
+| Zils cobalt | `#4338ca` | primary logo, active indicator, hover on ink actions, data accent |
+| Cobalt soft | `#eef2ff` | soft cobalt tint for badges and highlighted cells |
+| Flag | `#9a3412` | audit flags, drift warnings, contrast series |
+| Flag soft | `#ffedd5` | soft amber wash behind audit flags |
 
 ## Type
 
 | Role | Font |
 |---|---|
-| Logo only | [Grenze Gotisch](https://fonts.google.com/specimen/Grenze+Gotisch) Semibold |
-| Headings and body | [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) (headings Light 300, body Regular 400) |
-| Labels and data | [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), uppercase with wide tracking |
+| Logo only | [Grenze Gotisch](https://fonts.google.com/specimen/Grenze+Gotisch) Semibold (600) |
+| Headings and body | [Inter](https://fonts.google.com/specimen/Inter) (headings Semibold 600–650, body Regular/Medium 400–500) |
+| Data, code and metrics | [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), tabular numerals |
 
 All three fonts are free on Google Fonts.
 
 ## Building an interface
 
-[`SYSTEM.md`](SYSTEM.md) describes how Zils interfaces look: surfaces, color roles in dark and light mode, type sizes, components and motion. [`tokens/tokens.css`](tokens/tokens.css) and [`tokens/tokens.json`](tokens/tokens.json) hold the exact values. Coding agents should start with [`AGENTS.md`](AGENTS.md).
+[`SYSTEM.md`](SYSTEM.md) describes how Zils interfaces look: the Calibration Ledger surfaces, color roles, type scale, sharp rectilinear geometry, components and motion. [`tokens/tokens.css`](tokens/tokens.css) and [`tokens/tokens.json`](tokens/tokens.json) hold the exact values. Coding agents should start with [`AGENTS.md`](AGENTS.md).
 
 ## License
 
