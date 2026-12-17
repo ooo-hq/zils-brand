@@ -1,94 +1,88 @@
 # Zils design system
 
-How Zils interfaces look and read. The values come from zils.ai (zils-web `app/global.css`, the `.zs` tokens) and the 18 October 2026 rebrand spec. Use [`tokens/tokens.css`](tokens/tokens.css) or [`tokens/tokens.json`](tokens/tokens.json) for the exact values.
+How Zils interfaces look and read. The values come from zils.ai (`ooo-hq/zils-web`, `components/redesign/redesign.module.css` and `components/console-shell.module.css`, 16 December 2026 Calibration Ledger redesign). Use [`tokens/tokens.css`](tokens/tokens.css) or [`tokens/tokens.json`](tokens/tokens.json) for the exact values.
 
 ## Feel
 
-A dark, calm instrument panel with a warm-to-cool spectrum: 80s science fiction made quiet. Pages show what Zils does rather than telling a story about it.
+A stark black-and-white technical ledger with one cobalt accent. Printed calibration sheets and audit logs rather than dark dashboards or soft SaaS cards. Pages show measured evidence, real inputs, and explicit scopes rather than marketing slogans.
 
 Avoid:
 
-- Busy pages: background text, long explanations, or body text as bright as the headline.
-- Synthwave clichés: sunsets over grid floors, amber CRT headers, LED-dot horizons, full-page gradient washes.
-- Fake data presented as live. Anything labeled live must be live.
+- Rounded SaaS cards, soft drop shadows, glass pills, or gradient background washes.
+- Dark-first neon or synthwave aesthetics. Public Zils pages and the signed-in console use the light Calibration Ledger palette.
+- Forced all-caps UI chrome on navigation, buttons, or table headings. Use plain sentence case.
+- Fake data presented as live. Anything labeled live must be live, and every table states its exact scope and exclusions.
 
 ## Surfaces and structure
 
-Two surfaces: dark **gutters** at the sides and a slightly lighter **column** between them, separated by 1 px rails. Together they read as one panel instead of text floating on black.
+Two light surfaces separated by crisp rules and zero corner radius:
 
-- Gutters are 56 px on desktop. Below 900 px they collapse to 0 and the column keeps a 16 px inner margin.
-- Inside the column, cells are divided by 1 px lines (`--zils-line`). Notices use a dashed rule.
-- Consoles, cards and hovered rows use the raised surface (`--zils-raised`).
-
-**Section row.** Each section starts with a 40 px row: the section number in the left gutter (`01`, `02`, …), a mono uppercase label, an optional right-aligned note, and a small orange corner triangle at the column's top-left edge.
-
-```css
-.section-row { position: relative; display: flex; align-items: center; height: 40px; border-bottom: 1px solid var(--zils-line); font-family: var(--zils-font-mono); text-transform: uppercase; }
-.section-row .n { width: 56px; margin-left: -56px; text-align: center; font-size: 10px; color: var(--zils-text-3); }
-.section-row .label { padding-left: 24px; font-size: 10.5px; letter-spacing: .14em; color: var(--zils-text-2); }
-.section-row .note { margin-left: auto; padding-right: 20px; font-size: 10px; letter-spacing: .12em; color: var(--zils-text-3); }
-.section-row .corner { position: absolute; left: 0; top: 0; border-style: solid; border-width: 7px 7px 0 0; border-color: var(--zils-orange) transparent transparent transparent; }
-@media (max-width: 899px) { .section-row .n { margin-left: 0; width: 28px; } .section-row .label { padding-left: 8px; } .section-row .note { display: none; } }
-```
+- **Paper** (`#ffffff`): primary page background, cards, table rows, and interactive editors.
+- **Ledger** (`#f5f5f3`): warm neutral surface for table headers, secondary panes, callouts, the console sidebar, and the footer.
+- **Max width:** `1280px` centered, with horizontal padding `clamp(20px, 4vw, 48px)`.
+- **Major sections** open with a `2 px` ink divider (`--zils-rule-strong`) and generous vertical padding (`clamp(56px, 6.5vw, 92px)`).
+- **Frames and cells** use `1 px` ink borders (`#0a0a0c`) for primary specimens, diagrams, and interactive stages, and `1 px` hairline rules (`#e4e4e7`) inside tables and lists.
+- **Sharp corners (`0px` radius)** on buttons, inputs, tables, badges, and panels.
 
 ## Color
 
-| Token | Dark | Light | Use |
-|---|---|---|---|
-| gutter | `#0f0f13` | `#ecebf1` | page sides, footer, nav (92% opacity with blur) |
-| panel | `#18191e` | `#faf9fc` | content column |
-| raised | `#1d1e24` | `#f1eff6` | consoles, cards, hover rows |
-| line | white 7% | `#1c1a26` 10% | rails, rows, cell borders |
-| text-1 | `#e8e6ef` | `#1c1a26` | headings, key numbers |
-| text-2 | text-1 at 58% | text-1 at 70% | body |
-| text-3 | text-1 at 54% | text-1 at 64% | labels, captions |
-| logo | `#8f88ff` | `#4b44c8` | the wordmark |
-| orange | `#ff7a2f` | `#ab4d25` | the one primary button, LIVE, corner markers, focus and active accents |
-| peri | `#a9b5f2` | `#4a5fc4` | cool accents in text |
-| bad | `#ff8f6b` | `#b4452a` | errors and failed states |
+| Token | Hex | Use |
+|---|---|---|
+| paper | `#ffffff` | page background, primary surfaces, table rows |
+| ledger | `#f5f5f3` | warm neutral surface: table headers, secondary panes, callouts, footer |
+| ink | `#0a0a0c` | headings, primary text, strong rules, solid primary buttons, active tabs |
+| slate | `#52525b` | body copy, secondary text, inactive nav links |
+| muted | `#71717a` | mono metadata, footnotes, subtle captions on white paper |
+| rule | `#e4e4e7` | 1 px hairline dividers, row rules, input borders |
+| rule-strong | `#0a0a0c` | 2 px section rules, 1 px boxed frames, table top/bottom rules |
+| cobalt | `#4338ca` | wordmark, active nav underline, hover on ink buttons, focus rings, text selection, Zils bars and badges |
+| cobalt-soft | `#eef2ff` | soft cobalt fill for Zils badges, active rows, and hatched split bars |
+| flag | `#9a3412` | audit flags, drift warnings, superseding/destructive badges, contrast chart series |
+| flag-soft | `#ffedd5` | soft amber wash behind audit flags and warnings |
+| danger | `#b91c1c` | destructive actions and error states |
+| danger-soft | `#fef2f2` | soft danger wash |
 
-Light mode uses deeper accents so text in those colors stays readable (WCAG AA).
+Use `--zils-slate` (`#52525b`) rather than `--zils-muted` (`#71717a`) for small body or label text placed on `--zils-ledger` (`#f5f5f3`) so contrast stays comfortably above WCAG AA (7.1:1).
 
-**The spectrum** is one gradient, warm to cool: `#ef8d5a` → `#d9a08c` → `#cfa2e4` → `#c3b4f6` → `#a9b5f2` → `#8ea6ff`. Orange is its warm end, so orange belongs to the gradient rather than standing apart. Use it for blocks, bars, icon tiles and large numerals, optionally with a fractal-noise grain at about 35% in overlay blend. Never use it as a page background. For gradient text in light mode use `--zils-spectrum-text`, a deepened version that reaches 3:1.
-
-**Lane colors are fixed.** An answer has the same color wherever it appears: Billing `#f08a4b`, Spam `#e7a58f`, Account changes `#d7a6e8`, Technical support `#c3b2f6`, Sales `#a9b5f2`, Needs review `#8ea6ff`.
+Text selection uses `--zils-cobalt` (`#4338ca`) with white text. Keyboard focus uses a `2 px solid #4338ca` outline with a `2 px`–`3 px` offset.
 
 ## Type
 
 | Role | Font |
 |---|---|
-| Logo | Grenze Gotisch Semibold, the wordmark only. Use the SVGs in [`logo/`](logo/). |
-| Headings | Inter Tight Light 300, tracking −0.02 to −0.03 em |
-| Body | Inter Tight Regular 400 |
-| Labels, nav, buttons, data | IBM Plex Mono, uppercase, 0.1–0.14 em tracking for labels |
+| Logo | Grenze Gotisch Semibold (600), the wordmark only. Use the SVGs in [`logo/`](logo/). |
+| Headings | Inter Semibold (600–650), tight tracking (`-0.035em` to `-0.04em`), sentence case |
+| Body & UI | Inter Regular / Medium (400–500), `16px` base, `1.55` line-height, sentence case |
+| Data, code, metadata | IBM Plex Mono (400–600), tabular figures (`font-variant-numeric: tabular-nums`) |
 
-Display sizes: page H1 `clamp(44px, 6vw, 84px)`, section H2 `clamp(28px, 3.2vw, 44px)`. Numbers use tabular figures.
+Display scale:
 
-The wordmark must never be uppercased by an inherited style. Write the name as **Zils** in text, never "ZILS" or "zils".
+- Hero H1: `clamp(38px, 4.4vw, 62px)`, weight `650`, line-height `1.03`, tracking `-0.04em`, `text-wrap: balance`.
+- Subpage H1: `clamp(36px, 4.2vw, 58px)`, weight `650`, line-height `1.03`, tracking `-0.04em`.
+- Section H2: `clamp(30px, 3.2vw, 44px)`, weight `630`, line-height `1.08`, tracking `-0.035em`.
+- Card / subsection H3: `18px`–`21px`, weight `600`–`620`, tracking `-0.02em`.
+- Lead paragraph: `clamp(17px, 1.35vw, 19.5px)`, line-height `1.52`–`1.55`, color `--zils-slate`.
 
-## The quiet hierarchy
+Write the name as **Zils** in text, never "ZILS" or "zils". The wordmark must never be uppercased by an inherited style.
 
-- Only headings and key numbers use text-1. Body is text-2. Labels are text-3.
-- One headline and at most one short line per block. Longer explanations, methods and caveats go in collapsed rows.
-- The headline comes first, then the main action, then one visual. Everything else is quiet or collapsed.
+## Hierarchy and voice
+
+- Lead with the claim or measurement in `--zils-ink`, followed by one clear explanatory sentence in `--zils-slate`.
+- Put detailed methods, exclusions, and caveats in collapsible `<details>` rows or structured notes directly below the evidence.
+- Keep labels, buttons, and table headers in sentence case. Do not add decorative eyebrow labels above every heading.
 
 ## Components
 
-- **Nav:** sticky, 64 px. Logo left; links at the true page center; theme toggle and one outlined button right. The active page gets an orange underline.
-- **Buttons:** primary is orange fill with dark text (white text in light mode); secondary is outlined. Both use uppercase mono. One primary button per view.
-- **Collapsed rows:** full width, mono uppercase summary with a peach `+` / `−`.
-- **Tables:** mono uppercase headers, generous row height, tabular figures, rows lift to the raised surface on hover.
-- **Answer tag:** a box with a hatched square on its left holding a tiny confidence number, then the label in uppercase mono. When a decision lands, the square fills with the lane color.
-- **Result strip:** two thin bars (Zils as spectrum, the comparison as hatched grey) with counts, then the difference in large light numerals.
-- **Hatching** marks the comparison and the empty state: the result strip's comparison bar and the answer tag's square before a decision lands.
+- **Header:** sticky, `72px` high, `rgba(255, 255, 255, 0.94)` with `8px` blur and a `1px solid var(--zils-rule)` bottom border. Left: `32px` cobalt `Zils` wordmark + inline sentence-case nav links (`14.5px`, weight `500`, active link gets `2px` cobalt bottom border). Right: subtle secondary links and one solid ink CTA button (`#0a0a0c`, hovering to `#4338ca`). Below `780px`–`900px`, nav collapses into a clean disclosure menu.
+- **Buttons:** primary is solid ink (`#0a0a0c`) with white text, transitioning to cobalt (`#4338ca`) on hover. Secondary is white paper with a `1px solid #0a0a0c` border, hovering to `#f5f5f3`. Zero border radius.
+- **Segmented controls & tabs:** `1px solid #0a0a0c` outer frame (or `1px solid #e4e4e7` horizontal bar), sharp cells, active option inverted to solid `#0a0a0c` with white text (or underlined `2px solid #4338ca` for horizontal navigation tabs).
+- **Specimens & interactive stages:** `1px solid #0a0a0c` outer border, split between white `#ffffff` and warm ledger `#f5f5f3` panes with a `1px solid #0a0a0c` divider. Code blocks stay light (`#ffffff` or `#f5f5f3` with `IBM Plex Mono` and cobalt highlights).
+- **Tables:** `1px solid #0a0a0c` top and bottom rules, warm ledger `thead` (`#f5f5f3`), `1px solid #e4e4e7` row dividers, sentence-case headings, `IBM Plex Mono` tabular numeric cells, and crisp rectangular progress bars (`#4338ca` cobalt for Zils / top rank, `#a1a1aa` for baselines on `#e4e4e7` track).
+- **Badges:** sharp rectangular tags. Zils / positive: `#eef2ff` background, `#4338ca` text, `1px solid rgba(67, 56, 202, 0.25)`. Neutral / deferred: `#f5f5f3` background, `#52525b` text, `1px solid #e4e4e7`. Audit flag / warning: `#ffedd5` background, `#9a3412` text.
+- **Footer:** `2px solid #0a0a0c` top border on warm `#f5f5f3` ledger background, `64px` cobalt wordmark and one-line summary left, four navigation columns right, and a `1px solid #e4e4e7` bottom legal/tagline bar.
 
 ## Motion
 
-- Sections fade up 16 px over 0.8 s when they scroll into view; cells stagger by about 110 ms.
-- Bars fill from the left over about 1.4 s while their percentages count up.
-- Continuous animations pause when off-screen or when the tab is hidden.
-- `prefers-reduced-motion`: no fades, fills or counting. Everything renders in its final state.
-
-## Light and dark
-
-Dark is the default when no choice is saved. A sun/moon toggle switches themes, and the choice persists across pages. Every token above has a light value; never hard-code a dark-only color.
+- Keep motion minimal and strictly responsive to user interaction: `140ms`–`220ms` color, border, width, or chevron transitions.
+- No scroll-triggered fade-ins, parallax, or ambient looping animations.
+- Under `prefers-reduced-motion: reduce`, disable transitions cleanly.
